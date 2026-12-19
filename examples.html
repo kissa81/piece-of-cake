@@ -36,31 +36,38 @@
 
 <script src="data.js"></script>
 <script>
-    const params = new URLSearchParams(window.location.search);
-    const topicId = params.get('topic') || 'family';
-    const index = parseInt(params.get('index') || '0', 10);
-    const topic = IDIOMS_DATA[topicId];
+    function renderExamples() {
+        const hash = window.location.hash.replace('#', '') || 'family-0';
+        const parts = hash.split('-');
+        const topicId = parts[0] || 'family';
+        const index = parseInt(parts[1] || '0', 10);
+        const topic = IDIOMS_DATA[topicId];
 
-    if (topic && topic.idioms[index]) {
-        const idiom = topic.idioms[index];
-        document.title = `${idiom.phrase} — 50 примеров`;
-        document.getElementById('back-to-topic').href = `topic.html?id=${topicId}`;
-        document.getElementById('back-to-topic').textContent = `← Назад в раздел «${topic.title}»`;
-        document.getElementById('idiom-title').textContent = idiom.phrase;
-        document.getElementById('idiom-subtitle').textContent = `${idiom.translation} (50 вариантов использования)`;
+        if (topic && topic.idioms[index]) {
+            const idiom = topic.idioms[index];
+            document.title = `${idiom.phrase} — 50 примеров`;
+            document.getElementById('back-to-topic').href = `topic.html#${topicId}`;
+            document.getElementById('back-to-topic').textContent = `← Назад в раздел «${topic.title}»`;
+            document.getElementById('idiom-title').textContent = idiom.phrase;
+            document.getElementById('idiom-subtitle').textContent = `${idiom.translation} (${idiom.examples.length} вариантов использования)`;
 
-        const container = document.getElementById('examples-container');
-        idiom.examples.forEach((ex, i) => {
-            const div = document.createElement('div');
-            div.className = 'example-item';
-            div.innerHTML = `
-                <div class="ex-num">Пример ${i + 1} из ${idiom.examples.length}</div>
-                <div class="ex-en">${ex.en}</div>
-                <div class="ex-ru">${ex.ru}</div>
-            `;
-            container.appendChild(div);
-        });
+            const container = document.getElementById('examples-container');
+            container.innerHTML = '';
+            idiom.examples.forEach((ex, i) => {
+                const div = document.createElement('div');
+                div.className = 'example-item';
+                div.innerHTML = `
+                    <div class="ex-num">Пример ${i + 1} из ${idiom.examples.length}</div>
+                    <div class="ex-en">${ex.en}</div>
+                    <div class="ex-ru">${ex.ru}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
     }
+
+    window.addEventListener('hashchange', renderExamples);
+    renderExamples();
 </script>
 </body>
 </html>
