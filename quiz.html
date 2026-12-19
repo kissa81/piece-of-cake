@@ -16,10 +16,11 @@
         .progress-fill { height: 100%; background-color: #4b5563; width: 0%; transition: width 0.3s ease; }
         .question-num { color: #6b7280; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
         #question-text { font-size: 19px; font-weight: 700; margin-top: 0; color: #111827; }
+        .question-hint { font-size: 15px; color: #4b5563; background: #f9fafb; padding: 12px 16px; border-radius: 8px; margin-top: 12px; border-left: 3px solid #9ca3af; }
         .options-grid { margin-top: 20px; }
-        .option-btn { display: block; width: 100%; background: #f9fafb; border: 2px solid #e5e7eb; padding: 16px; margin-bottom: 12px; border-radius: 10px; font-size: 16px; font-weight: 500; text-align: left; cursor: pointer; color: #374151; transition: all 0.2s ease; }
+        .option-btn { display: block; width: 100%; background: #f9fafb; border: 2px solid #e5e7eb; padding: 16px; margin-bottom: 12px; border-radius: 10px; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; color: #374151; transition: all 0.2s ease; }
         .option-btn:hover:not(:disabled) { background: #f3f4f6; border-color: #d1d5db; color: #111827; }
-        .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; font-weight: 600; }
+        .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; }
         .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
         .next-btn { display: none; width: 100%; background: #4b5563; color: #ffffff; border: none; padding: 16px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 10px; }
         .next-btn:hover { background: #374151; }
@@ -41,6 +42,7 @@
             <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
             <div class="question-num" id="q-counter">Вопрос 1</div>
             <div id="question-text"></div>
+            <div class="question-hint" id="question-hint"></div>
             <div class="options-grid" id="options-container"></div>
             <button class="next-btn" id="next-button" onclick="nextQuestion()">Следующий вопрос →</button>
         </div>
@@ -48,7 +50,7 @@
             <h3>Тестирование завершено!</h3>
             <div class="result-score" id="score-text">0 / 0</div>
             <p id="feedback-text"></p>
-            <button class="option-btn" style="text-align:center; font-weight:700;" onclick="initQuiz()">Пройти тест заново</button>
+            <button class="option-btn" style="text-align:center;" onclick="initQuiz()">Пройти тест заново</button>
         </div>
     </div>
 </div>
@@ -75,14 +77,14 @@
         document.getElementById('result-zone').style.display = 'none';
 
         let pool = [];
-        let allTranslations = [];
+        let allPhrases = [];
 
         Object.values(IDIOMS_DATA).forEach(t => {
-            t.idioms.forEach(item => allTranslations.push(item.translation));
+            t.idioms.forEach(item => allPhrases.push(item.phrase));
         });
 
         if (topicId === 'all' || !IDIOMS_DATA[topicId]) {
-            document.getElementById('quiz-title').textContent = 'Итоговый тест по всем разделам';
+            document.getElementById('quiz-title').textContent = 'Итоговый контекстный тест по всем разделам';
             document.getElementById('back-link').href = 'index.html';
             document.getElementById('back-link').textContent = '← Вернуться в главное меню';
             Object.values(IDIOMS_DATA).forEach(t => pool.push(...t.idioms));
@@ -96,12 +98,15 @@
         }
 
         questions = pool.map(item => {
-            const wrongOptions = shuffle(allTranslations.filter(tr => tr !== item.translation)).slice(0, 3);
-            const options = shuffle([item.translation, ...wrongOptions]);
+            const randomEx = item.examples[Math.floor(Math.random() * item.examples.length)];
+            const maskedSentence = randomEx.en.replace(`"${item.phrase}"`, '« ________ »');
+            const wrongOptions = shuffle(allPhrases.filter(p => p !== item.phrase)).slice(0, 3);
+            const options = shuffle([item.phrase, ...wrongOptions]);
             return {
-                question: `Что означает выражение «${item.phrase}»?`,
+                sentence: maskedSentence,
+                hint: `Значение: ${item.translation}`,
                 options: options,
-                answer: item.translation
+                answer: item.phrase
             };
         });
 
@@ -112,7 +117,8 @@
         const q = questions[currentQ];
         document.getElementById('q-counter').textContent = `Вопрос ${currentQ + 1} из ${questions.length}`;
         document.getElementById('progress').style.width = `${(currentQ / questions.length) * 100}%`;
-        document.getElementById('question-text').textContent = q.question;
+        document.getElementById('question-text').textContent = `Выберите подходящую идиому: ${q.sentence}`;
+        document.getElementById('question-hint').textContent = q.hint;
         document.getElementById('next-button').style.display = 'none';
 
         const container = document.getElementById('options-container');
@@ -153,9 +159,9 @@
             document.getElementById('score-text').textContent = `${score} / ${questions.length}`;
             const percent = Math.round((score / questions.length) * 100);
             document.getElementById('feedback-text').textContent =
-                percent >= 80 ? 'Отличный результат! Вы уверенно владеете идиомами.' :
-                percent >= 50 ? 'Хороший результат! Повторите карточки, чтобы запомнить выражения лучше.' :
-                'Стоит еще раз изучить примеры в разделах и попробовать снова.';
+                percent >= 80 ? 'Отличный результат! Вы уверенно применяете идиомы в контексте.' :
+                percent >= 50 ? 'Хороший результат! Изучите примеры еще раз, чтобы закрепить выражения.' :
+                'Рекомендуем повторить карточки в разделах и попробовать снова.';
         }
     }
 
