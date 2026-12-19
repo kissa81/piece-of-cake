@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piece of Cake: 50 примеров использования</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f3f4f6; color: #374151; margin: 0; padding: 0; line-height: 1.6; }
+        header { background-color: #e5e7eb; padding: 40px 20px; text-align: center; border-bottom: 1px solid #d1d5db; }
+        header h1 { margin: 10px 0 6px; font-size: 30px; font-weight: 800; color: #111827; }
+        header p { margin: 0; color: #4b5563; font-size: 16px; font-weight: 600; }
+        .back-link { display: inline-block; color: #4b5563; text-decoration: none; font-weight: 600; font-size: 15px; }
+        .back-link:hover { color: #111827; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .example-item { background: #ffffff; padding: 18px 22px; border-radius: 12px; border: 1px solid #e5e7eb; margin-bottom: 12px; }
+        .ex-num { font-size: 12px; font-weight: 700; color: #9ca3af; text-transform: uppercase; }
+        .ex-en { font-size: 16px; font-weight: 600; color: #111827; margin: 4px 0; }
+        .ex-ru { font-size: 15px; color: #4b5563; }
+        footer { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 14px; margin-top: 60px; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a id="back-to-topic" href="index.html" class="back-link">← Вернуться к разделу</a>
+    <h1 id="idiom-title">Загрузка...</h1>
+    <p id="idiom-subtitle"></p>
+</header>
+
+<div class="container" id="examples-container"></div>
+
+<footer>
+    <p>© 2026 Индивидуальный проект | Разработано для изучающих английский язык (уровень A2–B1)</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get('topic') || 'family';
+    const index = parseInt(params.get('index') || '0', 10);
+    const topic = IDIOMS_DATA[topicId];
+
+    if (topic && topic.idioms[index]) {
+        const idiom = topic.idioms[index];
+        document.title = `${idiom.phrase} — 50 примеров`;
+        document.getElementById('back-to-topic').href = `topic.html?id=${topicId}`;
+        document.getElementById('back-to-topic').textContent = `← Назад в раздел «${topic.title}»`;
+        document.getElementById('idiom-title').textContent = idiom.phrase;
+        document.getElementById('idiom-subtitle').textContent = `${idiom.translation} (50 вариантов использования)`;
+
+        const container = document.getElementById('examples-container');
+        idiom.examples.forEach((ex, i) => {
+            const div = document.createElement('div');
+            div.className = 'example-item';
+            div.innerHTML = `
+                <div class="ex-num">Пример ${i + 1} из ${idiom.examples.length}</div>
+                <div class="ex-en">${ex.en}</div>
+                <div class="ex-ru">${ex.ru}</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+</script>
+</body>
+</html>
