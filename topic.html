@@ -14,8 +14,11 @@
         .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
         .idiom-card { background: #ffffff; padding: 25px; border-radius: 14px; border: 1px solid #e5e7eb; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
         .idiom-phrase { font-size: 22px; font-weight: 800; color: #111827; margin: 0 0 6px; }
-        .idiom-trans { font-size: 16px; font-weight: 600; color: #4b5563; margin-bottom: 10px; }
-        .idiom-def { font-size: 15px; color: #6b7280; margin-bottom: 16px; }
+        .idiom-trans { font-size: 16px; font-weight: 700; color: #374151; margin-bottom: 8px; }
+        .idiom-def { font-size: 15px; color: #6b7280; margin-bottom: 14px; }
+        .preview-box { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+        .preview-en { font-weight: 600; color: #111827; }
+        .preview-ru { color: #4b5563; margin-bottom: 6px; }
         .btn-examples { display: inline-block; background: #f3f4f6; color: #111827; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid #d1d5db; transition: all 0.2s; }
         .btn-examples:hover { background: #e5e7eb; }
         .topic-quiz-box { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e5e7eb; text-align: center; margin-top: 40px; }
@@ -36,8 +39,8 @@
 
     <div class="topic-quiz-box">
         <h3 style="margin-top:0; color:#111827;">Закрепление материала</h3>
-        <p style="color:#4b5563;">Пройдите отдельный тест по идиомам из этого раздела.</p>
-        <a id="topic-quiz-btn" href="#" class="btn-quiz">🎯 Пройти тест по разделу →</a>
+        <p style="color:#4b5563;">Вы изучили все выражения раздела. Теперь перейдите на страницу теста, чтобы проверить себя.</p>
+        <a id="topic-quiz-btn" href="quiz.html#family" class="btn-quiz">🎯 Пройти тест по этому разделу →</a>
     </div>
 </div>
 
@@ -47,30 +50,40 @@
 
 <script src="data.js"></script>
 <script>
-    const params = new URLSearchParams(window.location.search);
-    const topicId = params.get('id') || 'family';
-    const topic = IDIOMS_DATA[topicId];
+    function renderTopic() {
+        const topicId = window.location.hash.replace('#', '') || 'family';
+        const topic = IDIOMS_DATA[topicId];
 
-    if (topic) {
-        document.title = `Piece of Cake: ${topic.title}`;
-        document.getElementById('topic-title').textContent = topic.title;
-        document.getElementById('topic-quiz-btn').href = `quiz.html?topic=${topicId}`;
+        if (topic) {
+            document.title = `Piece of Cake: ${topic.title}`;
+            document.getElementById('topic-title').textContent = topic.title;
+            document.getElementById('topic-quiz-btn').href = `quiz.html#${topicId}`;
 
-        const list = document.getElementById('idioms-list');
-        topic.idioms.forEach((item, index) => {
-            const card = document.createElement('div');
-            card.className = 'idiom-card';
-            card.innerHTML = `
-                <div class="idiom-phrase">${item.phrase}</div>
-                <div class="idiom-trans">${item.translation}</div>
-                <div class="idiom-def">${item.definition}</div>
-                <a href="examples.html?topic=${topicId}&index=${index}" class="btn-examples">📖 Смотреть 50 вариантов использования →</a>
-            `;
-            list.appendChild(card);
-        });
-    } else {
-        document.getElementById('topic-title').textContent = 'Раздел не найден';
+            const list = document.getElementById('idioms-list');
+            list.innerHTML = '';
+
+            topic.idioms.forEach((item, index) => {
+                const ex1 = item.examples[0] ? `<div class="preview-en">• ${item.examples[0].en}</div><div class="preview-ru">${item.examples[0].ru}</div>` : '';
+                const ex2 = item.examples[1] ? `<div class="preview-en">• ${item.examples[1].en}</div><div class="preview-ru" style="margin-bottom:0;">${item.examples[1].ru}</div>` : '';
+
+                const card = document.createElement('div');
+                card.className = 'idiom-card';
+                card.innerHTML = `
+                    <div class="idiom-phrase">${item.phrase}</div>
+                    <div class="idiom-trans">${item.translation}</div>
+                    <div class="idiom-def">${item.definition}</div>
+                    <div class="preview-box">${ex1}${ex2}</div>
+                    <a href="examples.html#${topicId}-${index}" class="btn-examples">📖 Открыть все 50 вариантов использования →</a>
+                `;
+                list.appendChild(card);
+            });
+        } else {
+            document.getElementById('topic-title').textContent = 'Раздел не найден';
+        }
     }
+
+    window.addEventListener('hashchange', renderTopic);
+    renderTopic();
 </script>
 </body>
 </html>
