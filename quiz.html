@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piece of Cake: Тест-тренажер</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f3f4f6; color: #374151; margin: 0; padding: 0; line-height: 1.6; }
+        header { background-color: #e5e7eb; padding: 40px 20px; text-align: center; border-bottom: 1px solid #d1d5db; }
+        header h1 { margin: 10px 0 0; font-size: 28px; font-weight: 800; color: #111827; }
+        .back-link { display: inline-block; color: #4b5563; text-decoration: none; font-weight: 600; font-size: 15px; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .quiz-card { background: #ffffff; padding: 35px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid #e5e7eb; }
+        .progress-bar { height: 6px; background-color: #f3f4f6; border-radius: 3px; margin-bottom: 25px; overflow: hidden; }
+        .progress-fill { height: 100%; background-color: #4b5563; width: 0%; transition: width 0.3s ease; }
+        .question-num { color: #6b7280; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
+        #question-text { font-size: 19px; font-weight: 700; margin-top: 0; color: #111827; }
+        .options-grid { margin-top: 20px; }
+        .option-btn { display: block; width: 100%; background: #f9fafb; border: 2px solid #e5e7eb; padding: 16px; margin-bottom: 12px; border-radius: 10px; font-size: 16px; font-weight: 500; text-align: left; cursor: pointer; color: #374151; transition: all 0.2s ease; }
+        .option-btn:hover:not(:disabled) { background: #f3f4f6; border-color: #d1d5db; color: #111827; }
+        .option-btn.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; font-weight: 600; }
+        .option-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+        .next-btn { display: none; width: 100%; background: #4b5563; color: #ffffff; border: none; padding: 16px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+        .next-btn:hover { background: #374151; }
+        .result-container { text-align: center; display: none; padding: 20px 0; }
+        .result-score { font-size: 52px; font-weight: 800; color: #111827; margin: 15px 0; }
+        footer { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 14px; margin-top: 60px; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a id="back-link" href="index.html" class="back-link">← Вернуться в главное меню</a>
+    <h1 id="quiz-title">Интерактивный тест-тренажер</h1>
+</header>
+
+<div class="container">
+    <div class="quiz-card">
+        <div id="quiz-zone">
+            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+            <div class="question-num" id="q-counter">Вопрос 1</div>
+            <div id="question-text"></div>
+            <div class="options-grid" id="options-container"></div>
+            <button class="next-btn" id="next-button" onclick="nextQuestion()">Следующий вопрос →</button>
+        </div>
+        <div id="result-zone" class="result-container">
+            <h3>Тестирование завершено!</h3>
+            <div class="result-score" id="score-text">0 / 0</div>
+            <p id="feedback-text"></p>
+            <button class="option-btn" style="text-align:center; font-weight:700;" onclick="initQuiz()">Пройти тест заново</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Индивидуальный проект | Разработано для изучающих английский язык (уровень A2–B1)</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get('topic') || 'all';
+    let questions = [];
+    let currentQ = 0;
+    let score = 0;
+
+    function shuffle(arr) {
+        return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function initQuiz() {
+        currentQ = 0;
+        score = 0;
+        document.getElementById('quiz-zone').style.display = 'block';
+        document.getElementById('result-zone').style.display = 'none';
+
+        let pool = [];
+        let allTranslations = [];
+
+        Object.values(IDIOMS_DATA).forEach(t => {
+            t.idioms.forEach(item => allTranslations.push(item.translation));
+        });
+
+        if (topicId === 'all') {
+            document.getElementById('quiz-title').textContent = 'Итоговый тест по всем разделам';
+            document.getElementById('back-link').href = 'index.html';
+            Object.values(IDIOMS_DATA).forEach(t => pool.push(...t.idioms));
+            pool = shuffle(pool).slice(0, 15);
+        } else if (IDIOMS_DATA[topicId]) {
+            const t = IDIOMS_DATA[topicId];
+            document.getElementById('quiz-title').textContent = `Тест: ${t.title}`;
+            document.getElementById('back-link').href = `topic.html?id=${topicId}`;
+            document.getElementById('back-link').textContent = `← Назад в раздел «${t.title}»`;
+            pool = shuffle(t.idioms);
+        }
+
+        questions = pool.map(item => {
+            const wrongOptions = shuffle(allTranslations.filter(tr => tr !== item.translation)).slice(0, 3);
+            const options = shuffle([item.translation, ...wrongOptions]);
+            return {
+                question: `Что означает выражение «${item.phrase}»?`,
+                options: options,
+                answer: item.translation
+            };
+        });
+
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = questions[currentQ];
+        document.getElementById('q-counter').textContent = `Вопрос ${currentQ + 1} из ${questions.length}`;
+        document.getElementById('progress').style.width = `${(currentQ / questions.length) * 100}%`;
+        document.getElementById('question-text').textContent = q.question;
+        document.getElementById('next-button').style.display = 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(btn, opt, q.answer);
+            container.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedBtn, selectedOpt, correctOpt) {
+        const buttons = document.querySelectorAll('#options-container .option-btn');
+        buttons.forEach(btn => {
+            btn.disabled = true;
+            if (btn.textContent === correctOpt) btn.classList.add('correct');
+        });
+
+        if (selectedOpt === correctOpt) {
+            score++;
+        } else {
+            selectedBtn.classList.add('wrong');
+        }
+        document.getElementById('next-button').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQ++;
+        if (currentQ < questions.length) {
+            renderQuestion();
+        } else {
+            document.getElementById('progress').style.width = '100%';
+            document.getElementById('quiz-zone').style.display = 'none';
+            document.getElementById('result-zone').style.display = 'block';
+            document.getElementById('score-text').textContent = `${score} / ${questions.length}`;
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('feedback-text').textContent =
+                percent >= 80 ? 'Отличный результат! Вы уверенно владеете идиомами.' :
+                percent >= 50 ? 'Хороший результат! Повторите карточки, чтобы запомнить выражения лучше.' :
+                'Стоит еще раз изучить примеры в разделах и попробовать снова.';
+        }
+    }
+
+    initQuiz();
+</script>
+</body>
+</html>
