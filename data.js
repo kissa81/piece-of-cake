@@ -65,7 +65,7 @@ const RAW_DATA = [
       ["sharing snacks helps guests start talking", "угощения помогают гостям завязать разговор"],
       ["the leader begins the club with a light quiz", "ведущий начинает встречу клуба с легкой викторины"]
     ]],
-    ["Hang out", "Проводить время вместе, тусоваться", "Непринужденно отдыхать и общаться с друзьями.", [
+        ["Birds of a feather", "Одного поля ягоды (люди со схожими интересами)", "Люди с одинаковыми взглядами и увлечениями, которые тянутся друг к другу.", [
       ["friends meet at the park after classes", "друзья встречаются в парке после уроков"],
       ["teenagers play board games at home", "ребята играют в настольные игры дома"],
       ["classmates grab coffee and discuss movies", "одноклассники берут кофе и обсуждают фильмы"],
@@ -95,7 +95,7 @@ const RAW_DATA = [
       ["he recites the speech without any notes", "он произносит речь без единой подсказки"],
       ["memorizing idioms helps in communication", "запоминание идиом помогает в живом общении"]
     ]],
-    ["Brainstorm", "Устроить мозговой штурм", "Коллективно придумывать творческие идеи.", [
+       ["Rack one's brains", "Ломать голову, напряженно думать", "Усиленно размышлять, пытаясь вспомнить что-то или найти решение.", [
       ["the team gathers to choose a project topic", "команда выбирает тему для проекта"],
       ["students write creative ideas on the board", "ученики записывают идеи на доске"],
       ["we discuss how to design the website", "мы обсуждаем дизайн нового сайта"],
@@ -132,7 +132,7 @@ const RAW_DATA = [
       ["we turned off gadgets for the weekend", "мы выключили гаджеты на выходные"],
       ["the old server was shut down after ten years", "старый сервер отключили спустя десять лет"]
     ]],
-    ["Surf the net", "Искать информацию в интернете, сидеть в сети", "Просматривать веб-страницы и искать материалы.", [
+       ["Reinvent the wheel", "Изобретать велосипед", "Тратить время на создание того, что уже давно придумано и работает.", [
       ["she searches for English idioms online", "она ищет английские идиомы в интернете"],
       ["he reads science blogs in his free time", "он читает научные блоги в свободное время"],
       ["students look up facts for their report", "ученики ищут факты для своего доклада"],
@@ -176,7 +176,7 @@ const RAW_DATA = [
       ["her creative idea inspired the whole class", "ее творческая идея вдохновила весь класс"],
       ["changing routine brings bright emotions", "смена обстановки приносит яркие эмоции"]
     ]],
-    ["Go green", "Заботиться об экологии, жить экологично", "Переходить на экологичные привычки.", [
+       ["The tip of the iceberg", "Лишь верхушка айсберга", "Малая видимая часть гораздо более крупной проблемы или явления.", [
       ["students organize paper recycling at school", "ученики собирают макулатуру в школе"],
       ["reusable bottles reduce plastic waste", "многоразовые бутылки сокращают пластик"],
       ["families switch to energy-saving lamps", "семьи переходят на экономные лампы"],
@@ -192,7 +192,7 @@ const RAW_DATA = [
       ["starting at sunrise avoids traffic jams", "выезд на рассвете помогает избежать пробок"],
       ["they waved goodbye and drove to the mountains", "они помахали на прощание и поехали в горы"]
     ]],
-    ["Travel light", "Путешествовать налегке", "Брать в поездку минимум вещей и багажа.", [
+        ["Have itchy feet", "Иметь страсть к путешествиям, не сидеть на месте", "Испытывать сильное желание отправиться в поездку и увидеть новые места.", [
       ["she took one small backpack for the weekend", "она взяла один рюкзак на выходные"],
       ["no heavy bags makes catching trains fast", "без тяжелых сумок проще успевать на поезда"],
       ["hikers pack only essential gear", "туристы берут только нужное снаряжение"],
