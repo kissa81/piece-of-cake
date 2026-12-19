@@ -3,102 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piece of Cake: Главное Меню</title>
+    <title>Piece of Cake: Главное меню</title>
     <style>
         * { box-sizing: border-box; }
-        body { 
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
-            background-color: #f3f4f6; 
-            color: #374151; 
-            margin: 0; 
-            padding: 0; 
-            line-height: 1.6;
-        }
-        
-        /* Шапка с утонченным цветочным фоном в серых тонах */
-        header { 
-            background-color: #e5e7eb;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="60" height="60" viewBox="0 0 60 60"><path d="M30 10c2-3 5-5 8-5 5 0 9 4 9 9 0 4-3 8-7 11l-10 10-10-10c-4-3-7-7-7-11 0-5 4-9 9-9 3 0 6 2 8 5zm0 15c1.5-2 3.5-3.5 5.5-3.5 3 0 5.5 2.5 5.5 5.5 0 2.5-2 5-4.5 7L30 40l-6.5-6c-2.5-2-4.5-4.5-4.5-7 0-3 2.5-5.5 5.5-5.5 2 0 4 1.5 5.5 3.5z" fill="%239ca3af" fill-opacity="0.15"/></svg>');
-            padding: 60px 20px; 
-            text-align: center; 
-            border-bottom: 1px solid #d1d5db;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-        }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f3f4f6; color: #374151; margin: 0; padding: 0; line-height: 1.6; }
+        header { background-color: #e5e7eb; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="60" height="60" viewBox="0 0 60 60"><path d="M30 10c2-3 5-5 8-5 5 0 9 4 9 9 0 4-3 8-7 11l-10 10-10-10c-4-3-7-7-7-11 0-5 4-9 9-9 3 0 6 2 8 5zm0 15c1.5-2 3.5-3.5 5.5-3.5 3 0 5.5 2.5 5.5 5.5 0 2.5-2 5-4.5 7L30 40l-6.5-6c-2.5-2-4.5-4.5-4.5-7 0-3 2.5-5.5 5.5-5.5 2 0 4 1.5 5.5 3.5z" fill="%239ca3af" fill-opacity="0.15"/></svg>'); padding: 60px 20px; text-align: center; border-bottom: 1px solid #d1d5db; }
         header h1 { margin: 0; font-size: 34px; font-weight: 800; color: #111827; }
         header p { margin: 12px 0 0; color: #4b5563; font-size: 16px; font-weight: 500; }
-        
         .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
         .section-title { border-left: 4px solid #6b7280; padding-left: 12px; margin: 40px 0 20px 0; color: #111827; font-size: 24px; font-weight: 700; }
-        
         .menu-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 40px; }
         @media(min-width: 600px) { .menu-grid { grid-template-columns: 1fr 1fr; } }
-        
-        .menu-link { 
-            display: block; 
-            background: #ffffff; 
-            padding: 22px; 
-            border-radius: 12px; 
-            text-decoration: none; 
-            color: #374151; 
-            font-weight: 700; 
-            font-size: 16px; 
-            border: 1px solid #e5e7eb; 
-            transition: all 0.25s ease; 
-        }
-        .menu-link:hover { 
-            transform: translateY(-2px); 
-            border-color: #9ca3af; 
-            background-color: #f9fafb;
-            color: #111827; 
-        }
-        
-        .quiz-card { 
-            background: #ffffff; 
-            padding: 35px; 
-            border-radius: 16px; 
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03); 
-            border: 1px solid #e5e7eb; 
-        }
-        .progress-bar { height: 6px; background-color: #f3f4f6; border-radius: 3px; margin-bottom: 25px; overflow: hidden; }
-        .progress-fill { height: 100%; background-color: #4b5563; width: 0%; transition: width 0.3s ease; }
-        .question-num { color: #6b7280; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
-        #question-text { font-size: 19px; font-weight: 700; margin-top: 0; color: #111827; }
-        
-        .options-grid { margin-top: 20px; }
-        .option-btn { 
-            display: block; 
-            width: 100%; 
-            background: #f9fafb; 
-            border: 2px solid #e5e7eb; 
-            padding: 16px; 
-            margin-bottom: 12px; 
-            border-radius: 10px; 
-            font-size: 16px; 
-            font-weight: 500; 
-            text-align: left; 
-            cursor: pointer; 
-            color: #374151; 
-            transition: all 0.2s ease; 
-        }
-        .option-btn:hover { background: #f3f4f6; border-color: #d1d5db; color: #111827; }
-        .option-btn.correct { background: #e2e8f0; border-color: #4b5563; color: #0f172a; font-weight: 600; }
-        .option-btn.wrong { background: #fca5a5; border-color: #ef4444; color: #7f1d1d; }
-        
-        .next-btn { 
-            display: none; 
-            width: 100%; 
-            background: #4b5563; 
-            color: #ffffff; 
-            border: none; 
-            padding: 16px; 
-            font-size: 16px; 
-            font-weight: 700; 
-            border-radius: 10px; 
-            cursor: pointer; 
-        }
-        .next-btn:hover { background: #374151; }
-        .result-container { text-align: center; display: none; padding: 20px 0; }
-        .result-score { font-size: 56px; font-weight: 800; color: #111827; margin: 15px 0; }
+        .menu-link { display: block; background: #ffffff; padding: 22px; border-radius: 12px; text-decoration: none; color: #374151; font-weight: 700; font-size: 16px; border: 1px solid #e5e7eb; transition: all 0.25s ease; }
+        .menu-link:hover { transform: translateY(-2px); border-color: #9ca3af; background-color: #f9fafb; color: #111827; }
+        .big-quiz-card { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e5e7eb; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        .big-quiz-btn { display: inline-block; margin-top: 15px; background: #4b5563; color: #ffffff; text-decoration: none; padding: 16px 32px; border-radius: 10px; font-weight: 700; font-size: 16px; transition: background 0.2s; }
+        .big-quiz-btn:hover { background: #374151; }
         footer { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 14px; margin-top: 60px; border-top: 1px solid #e5e7eb; }
     </style>
 </head>
@@ -106,43 +26,32 @@
 
 <header>
     <h1>Piece of Cake 🍰</h1>
-    <p>Интерактивный навигатор по устойчивым выражениям для подготовки к экзаменам</p>
+    <p>Интерактивный навигатор по устойчивым выражениям для углубления языковых знаний и изучения живой речи</p>
 </header>
 
 <div class="container">
     <h2 class="section-title">📂 Выберите раздел для изучения</h2>
     <div class="menu-grid">
-        <a href="family.html" class="menu-link">1. Семья и отношения →</a>
-        <a href="friends.html" class="menu-link">2. Дружба и досуг →</a>
-        <a href="studies.html" class="menu-link">3. Школа и экзамены →</a>
-        <a href="tech.html" class="menu-link">4. Технологии и интернет →</a>
-        <a href="nature.html" class="menu-link">5. Природа и экология →</a>
-        <a href="travel.html" class="menu-link">6. Путешествия и транспорт →</a>
-        <a href="money.html" class="menu-link">7. Деньги и бюджет →</a>
+        <a href="topic.html?id=family" class="menu-link">1. Семья и отношения →</a>
+        <a href="topic.html?id=friends" class="menu-link">2. Дружба и досуг →</a>
+        <a href="topic.html?id=studies" class="menu-link">3. Школа и учеба →</a>
+        <a href="topic.html?id=tech" class="menu-link">4. Технологии и интернет →</a>
+        <a href="topic.html?id=nature" class="menu-link">5. Природа и экология →</a>
+        <a href="topic.html?id=travel" class="menu-link">6. Путешествия и транспорт →</a>
+        <a href="topic.html?id=money" class="menu-link">7. Деньги и бюджет →</a>
     </div>
 
-    <h2 class="section-title">🎯 Экзаменационный тест-тренажер</h2>
-    <div class="quiz-card">
-        <div id="quiz-zone">
-            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
-            <div class="question-num" id="q-counter">Вопрос 1 из 5</div>
-            <div id="question-text">Загрузка вопроса...</div>
-            <div class="options-grid" id="options-container"></div>
-            <button class="next-btn" id="next-button" onclick="nextQuestion()">Следующий вопрос →</button>
-        </div>
-        <div id="result-zone" class="result-container">
-            <h3>Тестирование завершено!</h3>
-            <div class="result-score" id="score-text">0 / 5</div>
-            <p id="feedback-text">Загрузка результата...</p>
-            <button class="option-btn" style="text-align:center;" onclick="restartQuiz()">Пройти тест заново</button>
-        </div>
+    <h2 class="section-title">🎯 Итоговая проверка знаний</h2>
+    <div class="big-quiz-card">
+        <h3 style="margin-top:0; color:#111827;">Общий тест-тренажер по всем разделам</h3>
+        <p style="color:#4b5563; margin-bottom:0;">Проверьте, насколько хорошо вы запомнили идиомы из всех 7 тематических блоков.</p>
+        <a href="quiz.html?topic=all" class="big-quiz-btn">Начать общий тест →</a>
     </div>
 </div>
 
 <footer>
-    <p>© 2026 Проектная работа по ФГОС | Разработано для выпускников 9 и 11 классов</p>
+    <p>© 2026 Индивидуальный проект | Разработано для изучающих английский язык (уровень A2–B1)</p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
