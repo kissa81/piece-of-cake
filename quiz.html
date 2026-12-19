@@ -59,8 +59,6 @@
 
 <script src="data.js"></script>
 <script>
-    const params = new URLSearchParams(window.location.search);
-    const topicId = params.get('topic') || 'all';
     let questions = [];
     let currentQ = 0;
     let score = 0;
@@ -70,6 +68,7 @@
     }
 
     function initQuiz() {
+        const topicId = window.location.hash.replace('#', '') || 'all';
         currentQ = 0;
         score = 0;
         document.getElementById('quiz-zone').style.display = 'block';
@@ -82,15 +81,16 @@
             t.idioms.forEach(item => allTranslations.push(item.translation));
         });
 
-        if (topicId === 'all') {
+        if (topicId === 'all' || !IDIOMS_DATA[topicId]) {
             document.getElementById('quiz-title').textContent = 'Итоговый тест по всем разделам';
             document.getElementById('back-link').href = 'index.html';
+            document.getElementById('back-link').textContent = '← Вернуться в главное меню';
             Object.values(IDIOMS_DATA).forEach(t => pool.push(...t.idioms));
             pool = shuffle(pool).slice(0, 15);
-        } else if (IDIOMS_DATA[topicId]) {
+        } else {
             const t = IDIOMS_DATA[topicId];
             document.getElementById('quiz-title').textContent = `Тест: ${t.title}`;
-            document.getElementById('back-link').href = `topic.html?id=${topicId}`;
+            document.getElementById('back-link').href = `topic.html#${topicId}`;
             document.getElementById('back-link').textContent = `← Назад в раздел «${t.title}»`;
             pool = shuffle(t.idioms);
         }
@@ -159,6 +159,7 @@
         }
     }
 
+    window.addEventListener('hashchange', initQuiz);
     initQuiz();
 </script>
 </body>
